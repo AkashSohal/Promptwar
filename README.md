@@ -66,10 +66,29 @@ GEMINI_API_KEY=your-gemini-api-key
 
 In **Authentication → URL Configuration**:
 
-- **Site URL**: `http://localhost:3000`
-- **Redirect URLs**: add `http://localhost:3000/auth/callback`
+- **Site URL**: `http://localhost:3000` (use your production URL after deploying)
+- **Redirect URLs**: add `http://localhost:3000/auth/callback` (and `https://your-domain.com/auth/callback` in production). Wildcards such as `https://*.vercel.app/auth/callback` are supported.
 
-Email confirmation and password-reset links are routed through `/auth/callback`, which exchanges the code for a session and redirects to the correct page.
+Also enable **Authentication → Providers → Email → Confirm email** so new users must verify their address.
+
+Email confirmation and password-reset links are routed through `/auth/callback`, which verifies the link, starts a session and redirects to the correct page. The callback accepts both Supabase flows:
+
+- `?code=...` — the default PKCE flow used by `{{ .ConfirmationURL }}`. The link must be opened in the same browser that started the sign-up, because it relies on a short-lived code-verifier cookie. This is the default and works out of the box.
+- `?token_hash=...&type=...` — the most robust flow, including when the link is opened on a different device or browser. To use it, edit the email templates in **Authentication → Email Templates** and point them at the app:
+
+  ```html
+  <!-- Confirm signup -->
+  <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/dashboard">
+    Confirm your email
+  </a>
+
+  <!-- Reset password -->
+  <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password">
+    Reset your password
+  </a>
+  ```
+
+If confirmation links land on the app root instead of `/auth/callback`, the redirect URL is missing from the allow-list above. Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.com`) in production so generated links always use the correct host.
 
 ## Project structure
 

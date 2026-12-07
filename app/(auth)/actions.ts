@@ -3,16 +3,14 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { resolveOrigin } from "@/lib/supabase/origin";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthState = { error?: string; message?: string } | null;
 
 async function getOrigin() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
   const headerStore = await headers();
-  const proto = headerStore.get("x-forwarded-proto") ?? "http";
-  const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host") ?? "localhost:3000";
-  return `${proto}://${host}`;
+  return resolveOrigin(headerStore);
 }
 
 const NOT_CONFIGURED =
