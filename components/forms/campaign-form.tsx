@@ -22,18 +22,20 @@ import { titleCase } from "@/lib/utils";
 export function CampaignForm({
   readOnly,
   defaultName,
+  defaultProduct,
   defaultChannel,
   defaultAudience,
 }: {
   readOnly: boolean;
   defaultName?: string;
+  defaultProduct?: string;
   defaultChannel?: string;
   defaultAudience?: string;
 }) {
   const [state, formAction, pending] = useActionState(createCampaignAction, null);
   const formRef = React.useRef<HTMLFormElement>(null);
-  const [aiProduct, setAiProduct] = React.useState("");
-  const [aiAudience, setAiAudience] = React.useState("");
+  const [aiProduct, setAiProduct] = React.useState(defaultProduct ?? "");
+  const [aiAudience, setAiAudience] = React.useState(defaultAudience ?? "");
   const [aiPending, setAiPending] = React.useState(false);
   const [aiError, setAiError] = React.useState("");
   const [generated, setGenerated] = React.useState<{
@@ -156,6 +158,7 @@ export function CampaignForm({
               id="campaignProduct"
               name="product"
               placeholder="Product or service"
+              defaultValue={defaultProduct}
               maxLength={100}
               disabled={readOnly}
               required

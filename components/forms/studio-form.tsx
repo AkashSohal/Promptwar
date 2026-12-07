@@ -36,18 +36,20 @@ type ContentResult = {
 export function StudioForm({
   defaultFormat,
   defaultTopic,
+  defaultDescription,
   defaultPlatform,
   defaultAudience,
   platforms,
 }: {
   defaultFormat?: string;
   defaultTopic?: string;
+  defaultDescription?: string;
   defaultPlatform?: string;
   defaultAudience?: string;
   platforms: string[];
 }) {
   const [topic, setTopic] = React.useState(defaultTopic ?? "");
-  const [description, setDescription] = React.useState("");
+  const [description, setDescription] = React.useState(defaultDescription ?? "");
   const [audience, setAudience] = React.useState(defaultAudience ?? "");
   const [state, setState] = React.useState<{
     error?: string;
@@ -174,7 +176,7 @@ export function StudioForm({
                 name="topic"
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
-                placeholder="Example: Lavender latte"
+                placeholder="Example: Cold Coffee"
                 maxLength={100}
                 required
               />

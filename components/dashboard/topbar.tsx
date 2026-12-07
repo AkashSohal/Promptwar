@@ -210,7 +210,7 @@ export function DashboardTopbar({
                   New bundle recommendation ready
                 </span>
                 <span className="text-[11px] text-muted-foreground">
-                  Pair cold brew flight with pastry to lift AOV 12%.
+                  Bundle a Burger with Cold Coffee for an easy lunch offer.
                 </span>
               </Link>
             </DropdownMenuItem>

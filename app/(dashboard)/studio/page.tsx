@@ -66,7 +66,8 @@ export default async function StudioPage({
       ) : (
         <StudioForm
           defaultFormat={formatParam}
-          defaultTopic={params.topic}
+          defaultTopic={params.topic ?? ctx.products[0]?.name}
+          defaultDescription={ctx.products[0]?.description ?? ""}
           defaultPlatform={params.platform}
           defaultAudience={ctx.business.target_audience}
           platforms={ctx.business.platforms ?? []}

@@ -86,7 +86,7 @@ export function BusinessProfileForm({
             <Input
               id="name"
               name="name"
-              placeholder="Bloom & Bean Café"
+              placeholder="FreshBite Cafe"
               defaultValue={business?.name ?? ""}
               disabled={readOnly}
               required

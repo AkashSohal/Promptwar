@@ -17,13 +17,17 @@ import { CAMPAIGN_CHANNELS, CONTENT_GOALS } from "@/lib/constants";
 export function OfferForm({
   readOnly,
   defaultName,
+  defaultProductName,
+  defaultProductPrice,
 }: {
   readOnly: boolean;
   defaultName?: string;
+  defaultProductName?: string;
+  defaultProductPrice?: number | null;
 }) {
   const [state, formAction, pending] = useActionState(createOfferAction, null);
-  const [productName, setProductName] = React.useState("");
-  const [price, setPrice] = React.useState("");
+  const [productName, setProductName] = React.useState(defaultProductName ?? "");
+  const [price, setPrice] = React.useState(defaultProductPrice == null ? "" : String(defaultProductPrice));
   const [aiPending, setAiPending] = React.useState(false);
   const [aiError, setAiError] = React.useState("");
   const [generated, setGenerated] = React.useState<{
@@ -138,7 +142,7 @@ export function OfferForm({
           <Input
             id="offerName"
             name="name"
-            placeholder="Cold brew + pastry bundle"
+            placeholder="Cold Coffee + Burger combo"
             defaultValue={defaultName}
             disabled={readOnly}
             required

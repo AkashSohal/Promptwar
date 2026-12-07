@@ -98,7 +98,12 @@ export default async function OffersPage({
           </div>
         </div>
 
-        <OfferForm readOnly={ctx.demo} defaultName={params.name} />
+        <OfferForm
+          readOnly={ctx.demo}
+          defaultName={params.name}
+          defaultProductName={ctx.products[0]?.name}
+          defaultProductPrice={ctx.products[0]?.price}
+        />
       </div>
     </div>
   );

@@ -89,7 +89,8 @@ export default async function CampaignsPage({
 
         <CampaignForm
           readOnly={ctx.demo}
-          defaultName={params.name}
+          defaultName={params.name ?? (ctx.products[0] ? `${ctx.products[0].name} Campaign` : undefined)}
+          defaultProduct={ctx.products[0]?.name}
           defaultChannel={params.channel}
           defaultAudience={ctx.business?.target_audience}
         />
